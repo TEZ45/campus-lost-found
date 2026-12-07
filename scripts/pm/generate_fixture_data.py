@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Generate fictional evaluation data for the campus lost-and-found prototype.
 
 Read-only with respect to the application: it only writes a JSON file.
@@ -9,7 +8,7 @@ import json
 import random
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 CATEGORIES = [
     "bottle", "earphones", "umbrella", "wallet", "phone",
@@ -37,7 +36,7 @@ def iso(d: date) -> str:
 def make_report(
     report_id: str, report_type: str, category: str, color: str,
     brand: str, location: str, report_date: date, description: str,
-    pair_id: Optional[str] = None, expected_match_id: Optional[str] = None,
+    pair_id: str | None = None, expected_match_id: str | None = None,
 ) -> dict[str, Any]:
     return {
         "id": report_id,
@@ -53,7 +52,7 @@ def make_report(
         "expected_match_id": expected_match_id,
     }
 
-def main(argv: Optional[list[str]] = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate fictional lost-and-found evaluation data.")
     parser.add_argument("--out", default="fixtures/pm/demo_reports.json", help="Output JSON path.")
     parser.add_argument("--seed", type=int, default=20261017)
