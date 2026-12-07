@@ -9,7 +9,7 @@ import json
 import random
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Optional
 
 CATEGORIES = [
     "bottle", "earphones", "umbrella", "wallet", "phone",
@@ -38,7 +38,7 @@ def make_report(
     report_id: str, report_type: str, category: str, color: str,
     brand: str, location: str, report_date: date, description: str,
     pair_id: Optional[str] = None, expected_match_id: Optional[str] = None,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     return {
         "id": report_id,
         "type": report_type,
@@ -53,14 +53,14 @@ def make_report(
         "expected_match_id": expected_match_id,
     }
 
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Generate fictional lost-and-found evaluation data.")
     parser.add_argument("--out", default="fixtures/pm/demo_reports.json", help="Output JSON path.")
     parser.add_argument("--seed", type=int, default=20261017)
     args = parser.parse_args(argv)
 
     rng = random.Random(args.seed)
-    reports: List[Dict[str, Any]] = []
+    reports: list[dict[str, Any]] = []
 
     # 40 known lost-found pairs = 80 reports.
     for i in range(1, 41):
