@@ -1,0 +1,23 @@
+{
+  "observed_at_utc": "2026-12-12T07:17:40.166668+00:00",
+  "method": "read-only SQLite inspection of the current local demo database",
+  "report": {
+    "id": 1,
+    "status": "closed"
+  },
+  "claims": [
+    {
+      "id": 1,
+      "report_id": 1,
+      "status": "completed"
+    },
+    {
+      "id": 2,
+      "report_id": 1,
+      "status": "invalidated"
+    }
+  ],
+  "claim_1_handover_completed_count": 1,
+  "notice_count": 0,
+  "pending_notification_events": 8
+}

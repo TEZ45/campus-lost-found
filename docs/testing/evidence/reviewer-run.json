@@ -1,0 +1,18 @@
+[
+  {
+    "name": "reviewer",
+    "command": [
+      "E:\\study\\软件工程\\PROJECT\\campus-lost-found-main\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "tests/test_reviewer_acceptance.py",
+      "-q",
+      "--tb=short",
+      "--strict-markers",
+      "--junitxml=E:\\study\\软件工程\\PROJECT\\Testing_Delivery_20261212\\upload\\docs\\testing\\evidence\\reviewer.xml"
+    ],
+    "exit_code": 0,
+    "started": "2026-12-12T12:44:13.863229+08:00",
+    "elapsed_seconds": 34.1
+  }
+]

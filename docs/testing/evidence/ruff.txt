@@ -1,0 +1,9 @@
+Command: E:\study\软件工程\PROJECT\campus-lost-found-main\.venv\Scripts\ruff.exe check .
+Working directory: E:\study\软件工程\PROJECT\campus-lost-found-main
+Started: 2026-12-12T12:50:51.423523+08:00
+APP_ENV=test; DB_ENGINE=sqlite; request counters=LocMem
+
+All checks passed!
+
+Exit code: 0
+Elapsed seconds: 0.06

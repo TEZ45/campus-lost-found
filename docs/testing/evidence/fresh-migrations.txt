@@ -1,0 +1,38 @@
+Command: E:\study\软件工程\PROJECT\campus-lost-found-main\.venv\Scripts\python.exe manage.py migrate --noinput
+Working directory: E:\study\软件工程\PROJECT\campus-lost-found-main
+Started: 2026-12-12T12:50:47.473919+08:00
+APP_ENV=test; DB_ENGINE=sqlite; request counters=LocMem
+
+Operations to perform:
+  Apply all migrations: admin, auth, contenttypes, reports, sessions
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying reports.0001_initial... OK
+  Applying reports.0002_remove_claim_evidence_photo_claim_claimant_and_more... OK
+  Applying reports.0003_userprofile... OK
+  Applying reports.0004_secure_claim_reservations... OK
+  Applying reports.0005_protect_action_history... OK
+  Applying reports.0006_notification_outbox_and_confirmations... OK
+  Applying reports.0007_p1_schema_and_lifecycle... OK
+  Applying reports.0008_storage_ledger_and_file_deletion... OK
+  Applying reports.0009_current_decision_reasons... OK
+  Applying sessions.0001_initial... OK
+
+Exit code: 0
+Elapsed seconds: 2.33
