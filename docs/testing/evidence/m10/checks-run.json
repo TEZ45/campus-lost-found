@@ -1,0 +1,37 @@
+[
+  {
+    "name": "ruff",
+    "command": [
+      "E:\\study\\\u8f6f\u4ef6\u5de5\u7a0b\\PROJECT\\campus-lost-found-main\\.venv\\Scripts\\ruff.exe",
+      "check",
+      "."
+    ],
+    "started_utc": "2026-12-12T12:52:54.932618+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 0.04
+  },
+  {
+    "name": "django",
+    "command": [
+      "E:\\study\\\u8f6f\u4ef6\u5de5\u7a0b\\PROJECT\\campus-lost-found-main\\.venv\\Scripts\\python.exe",
+      "manage.py",
+      "check"
+    ],
+    "started_utc": "2026-12-12T12:52:54.972591+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 1.09
+  },
+  {
+    "name": "migration-drift",
+    "command": [
+      "E:\\study\\\u8f6f\u4ef6\u5de5\u7a0b\\PROJECT\\campus-lost-found-main\\.venv\\Scripts\\python.exe",
+      "manage.py",
+      "makemigrations",
+      "--check",
+      "--dry-run"
+    ],
+    "started_utc": "2026-12-12T12:52:56.063561+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 1.12
+  }
+]
