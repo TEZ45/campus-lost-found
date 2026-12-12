@@ -64,12 +64,14 @@
 </div>
 {% endif %}
 
-{% if claim.history.exists %}
-<div class="card">
+<div class="card" id="claim-history">
     <h2 style="margin-bottom: 0.5rem;">History</h2>
+    {% if history %}
+    <p class="meta" style="margin-bottom: 0.75rem;">Showing {{ page_obj.start_index }}&ndash;{{ page_obj.end_index }} of {{ page_obj.paginator.count }} entries.</p>
+    <div style="overflow-x: auto;">
     <table>
         <tr><th>Time</th><th>Action</th><th>From</th><th>To</th><th>Reason</th></tr>
-        {% for h in claim.history.all %}
+        {% for h in history %}
         <tr>
             <td>{{ h.created_at|date:"Y-m-d H:i" }}</td>
             <td>{{ h.action }}</td>
@@ -79,8 +81,12 @@
         </tr>
         {% endfor %}
     </table>
+    </div>
+    {% include "pagination.html" %}
+    {% else %}
+    <p>No history recorded.</p>
+    {% endif %}
 </div>
-{% endif %}
 
 <a href="/" style="display: inline-block; margin-top: 1rem;">Back to all reports</a>
 {% endblock %}

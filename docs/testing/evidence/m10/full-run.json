@@ -1,0 +1,17 @@
+[
+  {
+    "name": "full",
+    "command": [
+      "E:\\study\\\u8f6f\u4ef6\u5de5\u7a0b\\PROJECT\\campus-lost-found-main\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "--strict-markers",
+      "--junitxml=E:\\study\\\u8f6f\u4ef6\u5de5\u7a0b\\PROJECT\\M10_Fix_20261212\\evidence\\full.xml"
+    ],
+    "started_utc": "2026-12-12T12:46:07.643263+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 210.09
+  }
+]

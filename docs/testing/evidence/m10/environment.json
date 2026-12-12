@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-12",
+  "base": "11add130272ad72d1a1723c480a37a2cc2e25223",
+  "branch": "fix/m10-html-history-pagination",
+  "source_sha256": {
+    "apps/reports/views.py": "515fa22c2d6d3ba0fd92e10fb9a740b33498e3acbb0628c66b9d4905dbdca829",
+    "templates/reports/claim_detail.html": "ceed082c7c6f0df5eafabc3c4a436ddf552c3af1ae7940b0b9d6a3843fb491cc",
+    "tests/test_claim_history_html.py": "465eef2338fce35f8a7889295a2d51363b190a9f74bc014e46b0d63b281dc99d"
+  },
+  "local_full": {
+    "passed": 960,
+    "skipped": 9,
+    "failures": 0
+  },
+  "focused": {
+    "passed": 134
+  },
+  "new_html_cases": {
+    "passed": 20
+  },
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "browser_result": "PASS: all five pages; 9 distinct entries; previous navigation; 200/403/302 roles",
+  "browser_scope": "Headless Edge against actual Django WSGI with isolated demo backup and authenticated test contexts."
+}

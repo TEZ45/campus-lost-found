@@ -204,9 +204,18 @@ def claim_detail(request, pk):
     if not can_read_evidence(request.user, claim):
         raise PermissionDenied
     actions = [item["key"] for item in claim_actions(request.user, claim)]
+    try:
+        page_size = int(request.GET.get("page_size", 20))
+    except ValueError:
+        page_size = 20
+    page_size = min(page_size, 100) if page_size > 0 else 20
+    history = Paginator(claim.history.order_by("-created_at", "-pk"), page_size).get_page(
+        request.GET.get("page"),
+    )
     return render(request, "reports/claim_detail.html", {
         "claim": claim, "resubmit_form": ClaimForm() if "resubmit" in actions else None,
-        "available_actions": actions,
+        "available_actions": actions, "history": history.object_list, "page_obj": history,
+        "page_query": f"page_size={page_size}",
     })
 
 

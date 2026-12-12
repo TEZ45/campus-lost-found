@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-12",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "headless": true,
+  "environment": "Isolated copy of the local demo database; authenticated test sessions supplied to fresh browser contexts.",
+  "claim": "/claim/1/",
+  "count": 9,
+  "page_size": 2,
+  "pages": [
+    {
+      "page": 1,
+      "rows": [
+        [
+          "2026-12-12 15:14",
+          "handover_completed",
+          "handover_in_progress",
+          "completed",
+          "-"
+        ],
+        [
+          "2026-12-12 15:11",
+          "handover_started",
+          "awaiting_handover",
+          "handover_in_progress",
+          "-"
+        ]
+      ],
+      "url": "http://127.0.0.1:30485/claim/1/?page_size=2"
+    },
+    {
+      "page": 2,
+      "rows": [
+        [
+          "2026-12-12 15:08",
+          "dispute_resolved",
+          "under_dispute",
+          "awaiting_handover",
+          "The additional evidence supports the original claim in this test."
+        ],
+        [
+          "2026-12-12 14:52",
+          "evidence_resubmitted",
+          "under_dispute",
+          "under_dispute",
+          "-"
+        ]
+      ],
+      "url": "http://127.0.0.1:30485/claim/1/?page_size=2&page=2"
+    },
+    {
+      "page": 3,
+      "rows": [
+        [
+          "2026-12-12 14:47",
+          "dispute_started",
+          "awaiting_handover",
+          "under_dispute",
+          "The ownership evidence needs further verification."
+        ],
+        [
+          "2026-12-12 14:45",
+          "approved",
+          "pending",
+          "awaiting_handover",
+          "-"
+        ]
+      ],
+      "url": "http://127.0.0.1:30485/claim/1/?page_size=2&page=3"
+    },
+    {
+      "page": 4,
+      "rows": [
+        [
+          "2026-12-12 14:43",
+          "evidence_resubmitted",
+          "awaiting_evidence",
+          "pending",
+          "-"
+        ],
+        [
+          "2026-12-12 14:40",
+          "evidence_requested",
+          "pending",
+          "awaiting_evidence",
+          "Please describe another unique feature of the umbrella."
+        ]
+      ],
+      "url": "http://127.0.0.1:30485/claim/1/?page_size=2&page=4"
+    },
+    {
+      "page": 5,
+      "rows": [
+        [
+          "2026-12-12 14:38",
+          "claim_submitted",
+          "-",
+          "pending",
+          "-"
+        ]
+      ],
+      "url": "http://127.0.0.1:30485/claim/1/?page_size=2&page=5"
+    }
+  ],
+  "all_entries_distinct": true,
+  "order_matches_database": true,
+  "previous_navigation": "PASS",
+  "claimant_http": 200,
+  "staff_second_page_http": 200,
+  "other_second_page_http": 403,
+  "anonymous_redirect_http": 302,
+  "result": "PASS"
+}

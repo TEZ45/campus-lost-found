@@ -1,0 +1,9 @@
+Command: E:\study\软件工程\PROJECT\campus-lost-found-main\.venv\Scripts\python.exe manage.py check
+Working directory: E:\study\软件工程\PROJECT\campus-lost-found-main
+Started UTC: 2026-12-12T12:52:54.972591+00:00
+APP_ENV=test; SQLite; LocMem
+
+System check identified no issues (0 silenced).
+
+Exit code: 0
+Elapsed seconds: 1.09
