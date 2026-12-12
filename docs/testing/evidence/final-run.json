@@ -1,0 +1,17 @@
+[
+  {
+    "name": "final",
+    "command": [
+      "E:\\study\\软件工程\\PROJECT\\campus-lost-found-main\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "--strict-markers",
+      "--junitxml=E:\\study\\软件工程\\PROJECT\\Testing_Delivery_20261212\\upload\\docs\\testing\\evidence\\final.xml"
+    ],
+    "exit_code": 0,
+    "started": "2026-12-12T12:44:56.575664+08:00",
+    "elapsed_seconds": 186.78
+  }
+]

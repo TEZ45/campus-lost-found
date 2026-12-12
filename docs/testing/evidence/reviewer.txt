@@ -1,0 +1,10 @@
+Command: E:\study\软件工程\PROJECT\campus-lost-found-main\.venv\Scripts\python.exe -m pytest tests/test_reviewer_acceptance.py -q --tb=short --strict-markers --junitxml=E:\study\软件工程\PROJECT\Testing_Delivery_20261212\upload\docs\testing\evidence\reviewer.xml
+Working directory: E:\study\软件工程\PROJECT\campus-lost-found-main
+Started: 2026-12-12T12:44:13.863229+08:00
+APP_ENV=test; DB_ENGINE=sqlite; request counters=LocMem
+
+.......                                                                  [100%]
+7 passed in 28.91s
+
+Exit code: 0
+Elapsed seconds: 34.1

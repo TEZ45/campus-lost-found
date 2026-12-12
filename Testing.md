@@ -1,99 +1,54 @@
-Test Plan & Acceptance Checks
+# Test plan and acceptance checks
 
-This document outlines the acceptance test cases based on Section 6.6 of the URS document.
+URS section 6.6 defines A1-A6. See the [acceptance plan](docs/testing/acceptance-plan.md),
+[test report](docs/testing/test-report.md) and [manual register](docs/testing/manual-results.csv).
 
-For the Reviewer: Please execute these test cases after the backend and frontend implementations are ready, and fill in the Actual Result and Status for each item.
+## Latest local execution
 
+Date: 2026-12-12. Base revision: 11add130272ad72d1a1723c480a37a2cc2e25223.
+Full SQLite/LocMem run: **947 passed, 9 skipped, 0 failures, 0 errors**.
+The seven added reviewer cases passed, and the reviewer independently reproduced them.
+Django checks, migration drift, fresh migrations, migration status and Ruff passed.
+Raw execution evidence is in [docs/testing/evidence](docs/testing/evidence).
 
-1. Acceptance Checks (A1 - A6)
+Manual checks: **M01-M09 PASS; M10 PARTIAL**. The first two history API pages
+pass the observed pagination checks. The HTML claim detail still renders all
+history and needs pagination integration. This is not full project acceptance.
 
-A1. Concurrent Approval & Exclusive Reservation
-Related Req.: REQ-1.9, REQ-1.10
+## A1-A6 coverage
 
-Test Scenario: User A and User B submit claims for the same item. Staff approves both claims simultaneously.
+| Check | Automated evidence | Manual evidence and scope |
+| --- | --- | --- |
+| A1: exclusive reservation | Concurrent approvals and dispute-held reservation checks passed. | M04 passed for the dispute self-loop and unavailable competing approval; simultaneous requests were tested by automation. |
+| A2: evidence and access | Evidence transitions, HTML/API dispute resubmission and access checks passed. | M03-M05 passed; successful attachment downloads are user-reported, and the unrelated-user denial has a screenshot. |
+| A3: competing actions | Concurrent start/withdrawal/closure and ongoing-handover guards passed. | M06 shows the synthetic handover flow; no manual concurrent-action or physical-custody rehearsal was performed. |
+| A4: status recovery | Saved/not-saved HTTP response-loss fault models, safe interruption and duplicate checks passed. | M06-M07 show saved state and one completion record; real browser packet loss and safe physical interruption were not rehearsed. |
+| A5: completion and notices | Completion survives failed delivery; event retry creates one notice. | M07-M08 passed for linked states, batch delivery, deduplication and navigation; the ten-second target was not measured. |
+| A6: reports and search | Publication, filters, access and retained HTML input checks passed. | M01-M02 and M09 passed for visibility, combined search and invalid-image rejection with retained fields. |
 
-Expected Result: Only 1 claim is approved and reserved. The other claim retains its previous status. A dispute does not allow a second approval.
+## Remaining work
 
-Actual Result: (To be filled by Reviewer)
+- Integrate history pagination into the HTML claim detail and repeat M10 there.
+- Run the two PostgreSQL and seven real-Redis checks on isolated services or
+  verify CI on the submitted revision. These nine skips are not passes.
+- Record the tester and browser version. The supplied screenshots establish
+  the observed local pages; no separate team frontend was available for review.
+- Rehearse browser network loss and physical interruption separately if required.
+- Measure performance, continuous notification delivery and deployment acceptance
+  under their specified conditions. They were not remeasured in this review.
 
-Status: ⬜ Pass ⬜ Fail
+Earlier measurements in docs/p2-runtime-review.md and docs/redis-validation.md
+retain their original dates and conditions. Pytest duration is not request latency.
+See [findings](docs/testing/findings.md) for the remaining scope.
 
-A2. Evidence Privacy & Resubmission
-Related Req.: REQ-1.8, SEC-1.2
+## Rerun
 
-Test Scenario: Staff requests additional evidence. Claimant submits evidence. Unauthorized user tries to access the evidence via URL.
+Install the frozen development dependencies as described in README.md, then run:
 
-Expected Result: Claim status returns to Pending Review. Unauthorized user is denied access to the evidence.
-
-Actual Result: (To be filled by Reviewer)
-
-Status: ⬜ Pass ⬜ Fail
-
-A3. Handover & Withdrawal Conflict
-Related Req.: REQ-1.11, REQ-1.12
-
-Test Scenario: Claim is in Awaiting Handover. Staff clicks "Start Handover" and user clicks "Withdraw" at the same time.
-
-Expected Result: Only 1 action succeeds. Ongoing handover blocks withdrawal and report cancellation.
-
-Actual Result: (To be filled by Reviewer)
-
-Status: ⬜ Pass ⬜ Fail
-
-A4. Interrupted Handover (Network loss)
-Related Req.: REQ-1.11
-
-Test Scenario: Staff clicks "Confirm Handover" but the network disconnects.
-
-Expected Result: If completion was saved, retain Completed. If uncertain, status remains Handover in Progress with reservation. No duplicate handover records created.
-
-Actual Result: (To be filled by Reviewer)
-
-Status: ⬜ Pass ⬜ Fail
-
-A5. Invalidation after Completion
-Related Req.: REQ-1.12, REQ-1.14
-
-Test Scenario: Staff completes handover for Claim A. Check other claims (Claim B) for the same item.
-
-Expected Result: Claim A is Completed. Claim B (Before Handover) becomes Invalidated. Previous final outcomes remain unchanged.
-
-Actual Result: (To be filled by Reviewer)
-
-Status: ⬜ Pass ⬜ Fail
-
-A6. Basic Logic & Access Control
-Related Req.: REQ-1.1 - REQ-1.5
-
-Test Scenario: 1. Submit invalid data. 2. User tries to modify another user's report.
-
-Expected Result: Invalid input preserves entered data and shows error. Unauthorized modification is blocked.
-
-Actual Result: (To be filled by Reviewer)
-
-Status: ⬜ Pass ⬜ Fail
-
-
-2. Performance Checks (P1 - P2)
-
-P1. Search Request Latency
-Related Req.: PERF-1.2
-
-Test Scenario: Search and report-detail requests under load.
-
-Expected Result: 95% of requests finish within 2 seconds.
-
-Actual Result: (To be filled by Reviewer)
-
-Status: ⬜ Pass ⬜ Fail
-
-P2. Claim Submission Latency
-Related Req.: PERF-1.3
-
-Test Scenario: Saved claim submission and review actions under load.
-
-Expected Result: 95% of requests finish within 3 seconds.
-
-Actual Result: (To be filled by Reviewer)
-
-Status: ⬜ Pass ⬜ Fai
+~~~powershell
+$env:APP_ENV = "test"
+$env:DB_ENGINE = "sqlite"
+$env:TEST_REQUEST_LIMITS_BACKEND = "locmem"
+.\.venv\Scripts\python.exe -m pytest tests/test_reviewer_acceptance.py -v --tb=short
+.\.venv\Scripts\python.exe -m pytest -q --tb=short --strict-markers
+~~~

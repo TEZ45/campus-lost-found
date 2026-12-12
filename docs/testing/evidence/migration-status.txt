@@ -1,0 +1,8 @@
+Command: E:\study\软件工程\PROJECT\campus-lost-found-main\.venv\Scripts\python.exe manage.py migrate --check
+Working directory: E:\study\软件工程\PROJECT\campus-lost-found-main
+Started: 2026-12-12T12:50:49.809798+08:00
+APP_ENV=test; DB_ENGINE=sqlite; request counters=LocMem
+
+
+Exit code: 0
+Elapsed seconds: 1.61

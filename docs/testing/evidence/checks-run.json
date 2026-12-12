@@ -1,0 +1,61 @@
+[
+  {
+    "name": "django-check",
+    "command": [
+      "E:\\study\\软件工程\\PROJECT\\campus-lost-found-main\\.venv\\Scripts\\python.exe",
+      "manage.py",
+      "check"
+    ],
+    "exit_code": 0,
+    "started": "2026-12-12T12:50:44.205008+08:00",
+    "elapsed_seconds": 1.68
+  },
+  {
+    "name": "migration-drift",
+    "command": [
+      "E:\\study\\软件工程\\PROJECT\\campus-lost-found-main\\.venv\\Scripts\\python.exe",
+      "manage.py",
+      "makemigrations",
+      "--check",
+      "--dry-run"
+    ],
+    "exit_code": 0,
+    "started": "2026-12-12T12:50:45.881436+08:00",
+    "elapsed_seconds": 1.59
+  },
+  {
+    "name": "fresh-migrations",
+    "command": [
+      "E:\\study\\软件工程\\PROJECT\\campus-lost-found-main\\.venv\\Scripts\\python.exe",
+      "manage.py",
+      "migrate",
+      "--noinput"
+    ],
+    "exit_code": 0,
+    "started": "2026-12-12T12:50:47.473919+08:00",
+    "elapsed_seconds": 2.33
+  },
+  {
+    "name": "migration-status",
+    "command": [
+      "E:\\study\\软件工程\\PROJECT\\campus-lost-found-main\\.venv\\Scripts\\python.exe",
+      "manage.py",
+      "migrate",
+      "--check"
+    ],
+    "exit_code": 0,
+    "started": "2026-12-12T12:50:49.809798+08:00",
+    "elapsed_seconds": 1.61
+  },
+  {
+    "name": "ruff",
+    "command": [
+      "E:\\study\\软件工程\\PROJECT\\campus-lost-found-main\\.venv\\Scripts\\ruff.exe",
+      "check",
+      "."
+    ],
+    "exit_code": 0,
+    "started": "2026-12-12T12:50:51.423523+08:00",
+    "elapsed_seconds": 0.06
+  }
+]

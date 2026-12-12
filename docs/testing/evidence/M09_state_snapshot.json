@@ -1,0 +1,18 @@
+{
+  "observed_at_utc": "2026-12-12T07:49:21.912931+00:00",
+  "method": "read-only inspection after the invalid-image response screenshot",
+  "reports": [
+    {
+      "id": 1,
+      "name": "DEMO1 Black umbrella",
+      "status": "closed"
+    },
+    {
+      "id": 2,
+      "name": "DEMO2 Validation test",
+      "status": "pending"
+    }
+  ],
+  "DEMO2_validation_test_count": 1,
+  "interpretation": "Only the two known reports remain; no additional report was observed."
+}
